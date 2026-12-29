@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для самой лучшей ❤️</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://jsdelivr.net"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; background: linear-gradient(180deg, #ffe6ea 0%, #ffd1dc 50%, #ffb6c1 100%); color: #4a4a4a; overflow-x: hidden; padding-bottom: 80px; }
+.heart-bg { position: fixed; color: rgba(255, 77, 109, 0.25); animation: floatUp linear infinite; user-select: none; z-index: 0; pointer-events: none; }
+@keyframes floatUp { 0% { transform: translateY(105vh) scale(0.8); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.3); opacity: 0; } }
+.container { max-width: 600px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 10; display: flex; flex-direction: column; gap: 35px; }
+.section-card { background: rgba(255, 255, 255, 0.94); padding: 35px 25px; border-radius: 25px; box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15); text-align: center; }
+h1, h2 { color: #d6336c; margin-bottom: 15px; }
+h1 { font-size: 26px; }
+h2 { font-size: 21px; }
+p { font-size: 16px; line-height: 1.6; color: #555; }
+.pulse-emoji { font-size: 55px; display: inline-block; margin-bottom: 10px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+.timer-box { background: #fff0f3; padding: 15px 5px; border-radius: 15px; border: 1px solid #ffccd5; }
+.timer-num { font-size: 24px; font-weight: 700; color: #ff4d6d; display: block; }
+.timer-label { font-size: 11px; color: #777; text-transform: uppercase; }
+.reasons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+.reason-item { background: #ff4d6d; color: white; padding: 25px 15px; border-radius: 18px; cursor: pointer; min-height: 115px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; transition: 0.3s; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.25); user-select: none; }
+.reason-item.opened { background: #fff0f3; color: #d6336c; border: 2px dashed #ff4d6d; font-weight: 400; }
+.compliment-box { background: #fff0f3; padding: 20px; border-radius: 15px; margin: 20px 0; min-height: 80px; display: flex; align-items: center; justify-content: center; font-style: italic; font-size: 17px; color: #d6336c; }
+button { padding: 14px 28px; font-size: 16px; font-weight: 600; font-family: inherit; border: none; border-radius: 50px; cursor: pointer; transition: 0.2s; background: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.35); }
+button:hover { transform: scale(1.05); background: #e03e5c; }
+.buttons-row { display: flex; justify-content: center; gap: 15px; margin-top: 20px; min-height: 55px; }
+#noBtn { background: #f1f3f5; color: #495057; box-shadow: none; }
+.letter { display: none; animation: fadeIn 0.6s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.letter-text { background: #fff0f3; padding: 20px; border-radius: 15px; border-left: 4px solid #ff4d6d; text-align: left; color: #333; font-size: 15px; line-height: 1.6; margin-top: 15px; }
+@media (max-width: 480px) { .reasons-grid { grid-template-columns: 1fr; } .timer-num { font-size: 20px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="section-card">
+<div class="pulse-emoji">💖</div>
+<h1>Дэлечка, мое солнышко!</h1>
+<p>Я сделал эту маленькую страничку специально для тебя. Листай вниз — там тебя ждёт кое-что интересное 👇</p>
+</div>
+<div class="section-card">
+<h2>Мы счастливы вместе уже:</h2>
+<p>И каждая секунда рядом с тобой — бесценна</p>
+<div class="timer-grid">
+<div class="timer-box"><span class="timer-num" id="days">0</span><span class="timer-label">Дней</span></div>
+<div class="timer-box"><span class="timer-num" id="hours">0</span><span class="timer-label">Часов</span></div>
+<div class="timer-box"><span class="timer-num" id="minutes">0</span><span class="timer-label">Минут</span></div>
+<div class="timer-box"><span class="timer-num" id="seconds">0</span><span class="timer-label">Секунд</span></div>
+</div>
+</div>
+<div class="section-card">
+<h2>4 причины, почему я без ума от тебя</h2>
+<p>Нажми на каждую карточку, чтобы открыть её ✨</p>
+<div class="reasons-grid">
+<div class="reason-item" onclick="revealReason(this, 'За твою невероятную улыбку, которая спасает даже в самый хмурый день!')">Причина #1 🎁</div>
+<div class="reason-item" onclick="revealReason(this, 'За то, как уютно и спокойно мне рядом с тобой в любую минуту!')">Причина #2 🎁</div>
+<div class="reason-item" onclick="revealReason(this, 'За твою искренность и честность!')">Причина #3 🎁</div>
+<div class="reason-item" onclick="revealReason(this, 'За то, что ты вдохновляешь меня становиться лучше и двигаться дальше каждый день!')">Причина #4 🎁</div>
+</div>
+</div>
+<div class="section-card">
+<h2>Генератор комплиментов 💌</h2>
+<p>Нажимай на кнопку, если вдруг загрустила или захотела тепла:</p>
+<div class="compliment-box" id="complimentText">Нажми на кнопку ниже, чтобы получить порцию любви! ✨</div>
+<button onclick="generateCompliment()">Получить комплимент ❤️</button>
+</div>
+<div class="section-card" id="questionCard">
+<div class="pulse-emoji">💍</div>
+<h2>И самый главный вопрос...</h2>
+<p>Ты готова открыть моё главное письмо для тебя?</p>
+<div class="buttons-row">
+<button id="yesBtn">Да, конечно! ❤️</button>
+<button id="noBtn">Нет 🙈</button>
+</div>
+</div>
+<div class="section-card letter" id="letterCard">
+<div class="pulse-emoji">🥰</div>
+<h2>Ты — моё самое большое счастье!</h2>
+<div class="letter-text">Спасибо тебе за каждую улыбку, за тепло и за то, что делаешь каждый мой день особенным.Ты самая лучшая девушка на свете, без тебя моя жизнь не была бы такой счастливой! <br><br>Я очень ценю всё, что между нами есть, и хочу, чтобы ты всегда помнила: я всегда рядом и бесконечно сильно тебя люблю, моя девочка! ❤️</div>
+</div>
+</div>
+<script>
+const startDate = new Date(2025, 7, 29, 1, 29);
+function updateTimer() {
+  const diff = new Date() - startDate;
+  document.getElementById('days').innerText = Math.max(0, Math.floor(diff / 86400000));
+  document.getElementById('hours').innerText = Math.max(0, Math.floor((diff / 3600000) % 24));
+  document.getElementById('minutes').innerText = Math.max(0, Math.floor((diff / 60000) % 60));
+  document.getElementById('seconds').innerText = Math.max(0, Math.floor((diff / 1000) % 60));
+}
+setInterval(updateTimer, 1000); updateTimer();
+function revealReason(el, txt) { if (!el.classList.contains('opened')) { el.classList.add('opened'); el.innerText = txt; } }
+const compliments = ["У тебя самые красивые глаза во всей вселенной ✨", "Ты делаешь этот мир ярче просто тем, что ты в нём есть 🌸", "Я обожаю твой голос и могу слушать его бесконечно 🎶", "Ты — лучшее, что случалось со мной в жизни ❤️", "Твоя улыбка способна растопить любой лёд ☀️", "Рядом с тобой я чувствую себя самым счастливым человеком 🥰"];
+function generateCompliment() { document.getElementById('complimentText').innerText = compliments[Math.floor(Math.random() * compliments.length)]; }
+setInterval(() => { const h = document.createElement('div'); h.className = 'heart-bg'; h.innerText = '❤️'; h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = (Math.random() * 3 + 5) + 's'; h.style.fontSize = (Math.random() * 15 + 15) + 'px'; document.body.appendChild(h); setTimeout(() => h.remove(), 8000); }, 500);
+const noBtn = document.getElementById('noBtn');
+function moveButton() { noBtn.style.position = 'fixed'; noBtn.style.left = Math.max(20, Math.random() * (window.innerWidth - noBtn.offsetWidth - 40)) + 'px'; noBtn.style.top = Math.max(20, Math.random() * (window.innerHeight - noBtn.offsetHeight - 40)) + 'px'; noBtn.style.zIndex = '100'; }
+noBtn.addEventListener('mouseover', moveButton); noBtn.addEventListener('touchstart', moveButton);
+document.getElementById('yesBtn').addEventListener('click', () => { document.getElementById('questionCard').style.display = 'none'; document.getElementById('letterCard').style.display = 'block'; if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); });
+</script>
+</body>
+</html>
